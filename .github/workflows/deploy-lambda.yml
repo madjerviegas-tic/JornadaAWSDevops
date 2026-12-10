@@ -1,6 +1,7 @@
 name: Deploy Automatico AWS Lambda
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
