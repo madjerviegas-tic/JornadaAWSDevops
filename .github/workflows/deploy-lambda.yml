@@ -3,7 +3,7 @@ on:
 push:
 branches: ["main"]
 paths:
--'mes-04-serverless-cicd/**'
+- 'mes-04-serverless-cicd/**'
 permissions:
 id-token:write
 contents:read
