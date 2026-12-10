@@ -1,0 +1,25 @@
+name: Deploy Automatico AWS Lambda
+on:
+push:
+branches: ["main"]
+paths:
+-'mes-04-serverless-cicd/**'
+permissions:
+id-token:write
+contents:read
+jobs:
+deploy:
+runs-on:ubuntu-latest
+steps:
+-name:Baixar codigo do repositorio
+uses:actions/checkout@v4
+-name:Autenticar na AWS via OIDC (Sem senhas)
+uses:aws-actions/configure-aws-credentials@v4
+with:
+role-to-assume:arn:aws:iam::083769052379:role/role-github-actions-lambda
+aws-region:us-east-1
+-name:Empacotar e Atualizar Lambda
+run:|
+cd mes-04-serverless-cicd
+zip function.zip lambda_function.py
+aws lambda update-function-code --function-name api-saudacao-madjer --zip-file fileb://function.zip
