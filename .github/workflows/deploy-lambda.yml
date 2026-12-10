@@ -2,7 +2,8 @@ name: Deploy Automatico AWS Lambda
 
 on:
   push:
-    branches: [ "main" ]
+    branches:
+      - main
     paths:
       - 'mes-04-serverless-cicd/**'
 
@@ -17,10 +18,10 @@ jobs:
       - name: Baixar codigo do repositorio
         uses: actions/checkout@v4
 
-      - name: Autenticar na AWS via OIDC (Sem senhas)
+      - name: Autenticar na AWS via OIDC
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: COLE_SEU_ARN_AQUI
+          role-to-assume: arn:aws:iam::083769052379:role/role-github-actions-lambda
           aws-region: us-east-1
 
       - name: Empacotar e Atualizar Lambda
