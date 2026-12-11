@@ -10,7 +10,7 @@ on:
 
 permissions:
   id-token: write
-  contents: read
+  contents: read  # It wasn't mentioned on the docs, without this checkout action doesn't work!
 
 jobs:
   deploy:
